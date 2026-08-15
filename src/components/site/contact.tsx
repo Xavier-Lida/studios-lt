@@ -1,19 +1,17 @@
-import {
-  Clock,
-  ShieldCheck,
-  MessageSquare,
-  Mail,
-  Phone,
-  CalendarClock,
-} from "lucide-react";
+import { Mail, Phone, CalendarClock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/reveal";
 import { BOOKING_LINK_PROPS, BOOKING_URL } from "@/lib/booking";
 
-const reassurances = [
-  { icon: Clock, title: "30 minutes", text: "Un appel court pour faire connaissance et cadrer votre besoin." },
-  { icon: ShieldCheck, title: "Sans engagement", text: "On écoute votre idée, gratuitement. Si ça matche, on va plus loin." },
-  { icon: MessageSquare, title: "On parle votre langue", text: "Des explications claires, sans jargon technique." },
+// Les trois arguments de réassurance (« 30 minutes », « Sans engagement »,
+// « On parle votre langue ») ont été retirés : ils redisaient le sous-titre et
+// le libellé sous le bouton, qui portent déjà la même promesse. La colonne de
+// droite offre maintenant la seule chose que le bouton ne donne pas — écrire ou
+// appeler directement.
+const contacts = [
+  { icon: Mail, label: "guillaume@studioslt.com", href: "mailto:guillaume@studioslt.com" },
+  { icon: Mail, label: "xavier@studioslt.com", href: "mailto:xavier@studioslt.com" },
+  { icon: Phone, label: "819-944-4661", href: "tel:+18199444661" },
 ];
 
 export function Contact() {
@@ -46,52 +44,29 @@ export function Contact() {
             </div>
           </Reveal>
 
-          {/* Réassurance + coordonnées */}
+          {/* Coordonnées directes */}
           <Reveal delay={120}>
-            <ul className="space-y-6">
-              {reassurances.map((item) => (
-                <li key={item.title} className="flex gap-4">
-                  <div className="grid size-10 shrink-0 place-items-center rounded-md border border-border bg-background text-foreground">
-                    <item.icon className="size-5" />
-                  </div>
-                  <div>
-                    <div className="font-medium">{item.title}</div>
-                    <div className="text-sm text-muted-foreground">{item.text}</div>
-                  </div>
+            <p className="text-lg text-muted-foreground">
+              Vous préférez écrire ou appeler ?
+            </p>
+
+            <ul className="mt-6 space-y-4">
+              {contacts.map((contact) => (
+                <li key={contact.label}>
+                  <a
+                    href={contact.href}
+                    className="group inline-flex items-center gap-3 text-foreground"
+                  >
+                    <span className="grid size-10 shrink-0 place-items-center rounded-md border border-border bg-background transition-colors duration-300 group-hover:border-foreground/20">
+                      <contact.icon className="size-5" />
+                    </span>
+                    <span className="font-medium underline-offset-4 group-hover:underline">
+                      {contact.label}
+                    </span>
+                  </a>
                 </li>
               ))}
             </ul>
-
-            <div className="mt-10 space-y-3 border-t border-border pt-8 text-sm text-muted-foreground">
-              <p className="text-foreground">Vous préférez écrire ou appeler ?</p>
-              <div className="flex items-center gap-2">
-                <Mail className="size-4 shrink-0" />
-                <a
-                  href="mailto:guillaume@studioslt.com"
-                  className="font-medium text-foreground underline-offset-4 hover:underline"
-                >
-                  guillaume@studioslt.com
-                </a>
-              </div>
-              <div className="flex items-center gap-2">
-                <Mail className="size-4 shrink-0" />
-                <a
-                  href="mailto:xavier@studioslt.com"
-                  className="font-medium text-foreground underline-offset-4 hover:underline"
-                >
-                  xavier@studioslt.com
-                </a>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone className="size-4 shrink-0" />
-                <a
-                  href="tel:+18199444661"
-                  className="font-medium text-foreground underline-offset-4 hover:underline"
-                >
-                  819-944-4661
-                </a>
-              </div>
-            </div>
           </Reveal>
         </div>
       </div>

@@ -1,57 +1,109 @@
 import Image from "next/image";
-import { Globe, Layers, Workflow, Smartphone, type LucideIcon } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
+import { BOOKING_LINK_PROPS, BOOKING_URL } from "@/lib/booking";
+
+// Une carte de service = une seule image plein cadre, dont la moitié gauche a
+// été générée volontairement vide et plate. Le ton de la carte est donc cuit
+// dans l'image : pas de raccord de couleur à faire entre un fond CSS et le
+// visuel, et le texte se pose directement dessus.
+//
+// Les objets (temple-navigateur, machine d'Anticythère, vis d'Archimède, main
+// de marbre) sont générés dans le rendu peint du hero — marbre, bronze, brume
+// basse — pour que la section prolonge la scène du temple.
+type Theme = "cream" | "brand" | "olive";
 
 type Service = {
-  icon: LucideIcon;
-  title: string;
+  titleTop: string;
+  titleBottom: string;
   description: string;
-  tone: string; // dégradé du placeholder visuel
-  featured?: boolean; // carte mise en avant (accent terracotta)
-  image?: string; // capture/visuel réel (optionnel), sinon placeholder
-  imageAlt?: string;
+  image: string;
+  imageAlt: string;
+  theme: Theme;
 };
 
+// Les deux cartes colorées sont posées en anti-diagonale : en grille 2×2 elles
+// ne se touchent jamais.
 const services: Service[] = [
   {
-    icon: Globe,
-    title: "Sites web",
-    description:
-      "Des sites web rapides, élégants et pensés pour convertir, du site vitrine à la boutique en ligne.",
-    tone: "from-secondary to-muted",
-    image: "/services/section-site-web.png",
-    imageAlt: "Illustration d'une interface de site web",
+    titleTop: "Sites",
+    titleBottom: "web",
+    description: "Vitrine ou boutique : rapides, élégants, pensés pour convertir.",
+    image: "/services/carte-site-web.webp",
+    imageAlt:
+      "Temple grec en marbre dont le fronton forme une fenêtre de navigateur",
+    theme: "cream",
   },
   {
-    icon: Layers,
-    title: "SaaS sur mesure",
+    titleTop: "SaaS",
+    titleBottom: "sur mesure",
     description:
-      "Des plateformes SaaS complètes : comptes, abonnements, tableaux de bord et intégrations, conçues pour évoluer avec vous.",
-    tone: "from-brand/15 to-secondary",
-    featured: true,
-    image: "/services/section-saas.png",
-    imageAlt: "Illustration d'un tableau de bord SaaS avec graphiques",
+      "Comptes, abonnements, tableaux de bord : une plateforme qui évolue avec vous.",
+    image: "/services/carte-saas.webp",
+    imageAlt:
+      "Machine d'Anticythère en bronze patiné, engrenages et cadrans gradués",
+    theme: "brand",
   },
   {
-    icon: Workflow,
-    title: "Automatisation des processus",
+    titleTop: "Automatisation",
+    titleBottom: "des processus",
     description:
-      "On élimine les tâches manuelles et répétitives en automatisant vos flux de travail et en connectant vos outils entre eux.",
-    tone: "from-muted to-secondary",
-    image: "/services/section-automatisation.png",
-    imageAlt: "Illustration d'un flux de travail automatisé",
+      "On supprime les tâches répétitives et on connecte vos outils entre eux.",
+    image: "/services/carte-automatisation.webp",
+    imageAlt:
+      "Vis d'Archimède en bronze faisant monter l'eau seule vers un bassin de marbre",
+    theme: "olive",
   },
   {
-    icon: Smartphone,
-    title: "Application mobile",
-    description:
-      "Des applications iOS et Android, natives ou multiplateformes, fluides et pensées pour l'engagement de vos utilisateurs.",
-    tone: "from-secondary to-accent",
-    image: "/services/section-app-mobile.png",
-    imageAlt: "Illustration d'une application mobile sur téléphone",
+    titleTop: "Application",
+    titleBottom: "mobile",
+    description: "iOS et Android, fluides et pensées pour l'engagement.",
+    image: "/services/carte-app-mobile.webp",
+    imageAlt:
+      "Main de statue en marbre tenant une stèle lumineuse au format téléphone",
+    theme: "cream",
   },
 ];
+
+// Fonds de repli : les teintes relevées au pixel sur les visuels générés, pour
+// qu'aucun écart ne se voie pendant le chargement de l'image.
+const themes: Record<
+  Theme,
+  {
+    fallback: string;
+    titleTop: string;
+    titleBottom: string;
+    description: string;
+    badge: string;
+    label: string;
+  }
+> = {
+  cream: {
+    fallback: "bg-[#f2ecdb]",
+    titleTop: "text-[#3f5138]",
+    titleBottom: "text-[#89987b]",
+    description: "text-foreground/60",
+    badge: "bg-foreground text-white",
+    label: "text-foreground/70",
+  },
+  brand: {
+    fallback: "bg-[#a14f26]",
+    titleTop: "text-[#f8f3e9]",
+    titleBottom: "text-[#f8f3e9]/60",
+    description: "text-[#f8f3e9]/80",
+    badge: "bg-[#f8f3e9] text-[#a14f26]",
+    label: "text-[#f8f3e9]/80",
+  },
+  olive: {
+    fallback: "bg-[#414c32]",
+    titleTop: "text-[#f8f3e9]",
+    titleBottom: "text-[#f8f3e9]/60",
+    description: "text-[#f8f3e9]/80",
+    badge: "bg-[#f8f3e9] text-[#414c32]",
+    label: "text-[#f8f3e9]/80",
+  },
+};
 
 export function Services() {
   return (
@@ -62,52 +114,61 @@ export function Services() {
           subtitle="On conçoit des solutions numériques sur mesure."
         />
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Deux colonnes seulement à partir de lg : en dessous, une carte de
+            demi-largeur serait trop étroite pour loger le texte à gauche de
+            l'objet. La colonne unique est bornée à la largeur de l'en-tête,
+            sinon la carte s'étire jusqu'à ~550 px de haut et le contenu flotte
+            dans le vide. */}
+        <div className="mt-16 grid max-w-2xl gap-6 lg:max-w-none lg:grid-cols-2">
           {services.map((service, i) => {
-            const Icon = service.icon;
+            const t = themes[service.theme];
             return (
-              <Reveal key={service.title} delay={i * 90} className="h-full">
+              <Reveal key={service.titleTop} delay={i * 90} className="h-full">
                 <article
-                  className={`group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-[transform,box-shadow,border-color] duration-300 ease-out hover:shadow-lg motion-safe:hover:-translate-y-1.5 ${
-                    service.featured
-                      ? "border-brand/40 ring-1 ring-brand/10"
-                      : "border-border hover:border-foreground/20"
-                  }`}
+                  className={`group relative isolate flex aspect-[16/9] flex-col overflow-hidden rounded-2xl transition-[transform,box-shadow] duration-300 ease-out hover:shadow-lg motion-safe:hover:-translate-y-1.5 ${t.fallback}`}
                 >
-                  {/* Zone visuelle (placeholder propre on-brand, ou vraie image) */}
-                  <div
-                    className={`relative aspect-[16/10] overflow-hidden bg-gradient-to-br ${service.tone}`}
-                  >
-                    {service.image ? (
-                      <Image
-                        src={service.image}
-                        alt={service.imageAlt ?? service.title}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
-                      />
-                    ) : (
-                      <Icon
-                        aria-hidden
-                        className="absolute -right-3 -top-3 size-28 text-foreground/[0.06] transition-transform duration-500 ease-out motion-safe:group-hover:-rotate-3 motion-safe:group-hover:scale-110"
-                      />
-                    )}
-                    {/* Fondu discret en bas pour intégrer le badge sur l'image */}
-                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-card/70 to-transparent" />
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, (min-width: 704px) 672px, 100vw"
+                    className="-z-10 object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+                  />
 
-                    {/* Badge d'icône posé par-dessus l'image (jamais coupé) */}
-                    <div
-                      className="absolute bottom-3 left-3 z-10 grid size-12 place-items-center rounded-lg border border-brand/40 bg-card text-brand shadow-sm transition-colors duration-300"
+                  {/* Le texte tient dans la bande gauche laissée vide par le
+                      visuel — d'où la largeur bornée, qui l'empêche d'empiéter
+                      sur l'objet. */}
+                  <div className="flex flex-1 flex-col p-6 sm:p-8">
+                    <h3 className="font-hero text-xl font-medium leading-[1.05] tracking-tight sm:text-3xl">
+                      <span className={`block ${t.titleTop}`}>
+                        {service.titleTop}
+                      </span>
+                      <span className={`block ${t.titleBottom}`}>
+                        {service.titleBottom}
+                      </span>
+                    </h3>
+                    <p
+                      className={`mt-3 hidden max-w-[42%] text-sm leading-relaxed sm:block ${t.description}`}
                     >
-                      <Icon className="size-5" />
-                    </div>
-                  </div>
-
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="text-lg font-medium">{service.title}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground">
                       {service.description}
                     </p>
+
+                    <a
+                      href={BOOKING_URL}
+                      {...BOOKING_LINK_PROPS}
+                      className="mt-auto inline-flex w-fit items-center gap-3 pt-6 after:absolute after:inset-0 after:content-['']"
+                    >
+                      <span
+                        className={`grid size-9 place-items-center rounded-full transition-transform duration-300 ease-out motion-safe:group-hover:scale-110 ${t.badge}`}
+                      >
+                        <ArrowUpRight className="size-4" />
+                      </span>
+                      <span
+                        className={`text-xs font-medium uppercase tracking-wide ${t.label}`}
+                      >
+                        En parler
+                      </span>
+                    </a>
                   </div>
                 </article>
               </Reveal>
