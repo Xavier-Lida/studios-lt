@@ -1,8 +1,5 @@
 import Image from "next/image";
-import { Quote } from "lucide-react";
-import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
-import { TiltCard } from "@/components/site/tilt-card";
 
 // lucide-react ne fournit plus les logos de marque depuis la v1 : le glyphe
 // LinkedIn est donc inline.
@@ -14,13 +11,6 @@ function LinkedInIcon({ className }: { className?: string }) {
   );
 }
 
-// Section unique pour l'équipe : le parcours et la parole de chaque fondateur
-// tiennent dans la même carte. Deux sections séparées répétaient les mêmes
-// photos et les mêmes noms à quelques écrans d'intervalle.
-//
-// Les portraits sont des vignettes carrées recadrées serré sur le visage
-// (`*-avatar.webp`, 29 Ko) et non les photos d'origine (1 à 2 Mo) : en pastille
-// ronde de 96 px, servir un fichier de 3024×4032 n'aurait aucun sens.
 const members = [
   {
     name: "Guillaume Therrien",
@@ -46,71 +36,51 @@ const members = [
 
 export function Founders() {
   return (
-    <section id="equipe" className="py-24">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="equipe" className="border-b border-border">
+      <div className="mx-auto max-w-5xl px-6 py-20">
         <SectionHeading
           title="Notre équipe"
           subtitle="Deux fondateurs à Trois-Rivières, engagés aux côtés de leurs clients."
         />
 
-        <div className="mt-12 grid max-w-4xl gap-6 sm:grid-cols-2">
-          {members.map((member, i) => (
-            <Reveal key={member.name} delay={i * 120}>
-              <TiltCard className="h-full">
-                <div className="flex h-full flex-col rounded-xl border border-border bg-card p-6 shadow-sm transition-shadow duration-300 group-hover:shadow-xl">
-                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand">
+        <div className="mt-12 grid gap-12 sm:grid-cols-2">
+          {members.map((member) => (
+            <div key={member.name}>
+              <div className="flex items-center gap-4">
+                <Image
+                  src={member.photo}
+                  alt={member.name}
+                  width={512}
+                  height={512}
+                  className="size-16 shrink-0 rounded-full object-cover"
+                />
+                <div>
+                  <h3 className="text-base font-semibold">{member.name}</h3>
+                  <p className="mt-0.5 text-sm text-muted-foreground">
                     {member.title} · {member.focus}
                   </p>
-
-                  {/* Portrait en pastille ronde, posé à côté du nom plutôt qu'en
-                      bandeau : à cette échelle il identifie sans occuper la
-                      moitié de la carte. */}
-                  <div className="mt-4 flex items-center gap-4">
-                    <Image
-                      src={member.photo}
-                      alt={member.name}
-                      width={512}
-                      height={512}
-                      className="size-24 shrink-0 rounded-full object-cover ring-1 ring-border transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
-                    />
-                    <h3 className="text-xl font-normal">{member.name}</h3>
-                  </div>
-
-                  <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-                    {member.bio}
-                  </p>
-
-                  {/* Sa parole, reprise de l'ancienne section « Mot des fondateurs ». */}
-                  <blockquote className="mt-5 flex-1">
-                    <Quote aria-hidden className="size-4 text-brand/40" />
-                    <p className="mt-2 text-sm leading-relaxed text-foreground/90">
-                      {member.quote}
-                    </p>
-                  </blockquote>
-
-                  {/* Signature manuscrite + lien LinkedIn. `flex-wrap` plutôt
-                      qu'un point de rupture : la signature est plus ou moins
-                      longue selon le nom, et la carte passe par des largeurs
-                      très différentes (une colonne, puis deux dès sm). Quand les
-                      deux ne tiennent plus sur la ligne, la pastille descend. */}
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                    <span className="whitespace-nowrap font-signature text-3xl leading-none text-foreground/70 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:text-brand">
-                      {member.name}
-                    </span>
-                    <a
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Profil LinkedIn de ${member.name}`}
-                      className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors duration-300 hover:border-brand/40 hover:text-brand"
-                    >
-                      <LinkedInIcon className="size-3.5" />
-                      LinkedIn
-                    </a>
-                  </div>
                 </div>
-              </TiltCard>
-            </Reveal>
+              </div>
+
+              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                {member.bio}
+              </p>
+
+              <blockquote className="mt-4 border-l-2 border-border pl-4 text-sm leading-relaxed">
+                {member.quote}
+              </blockquote>
+
+              <a
+                href={member.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Profil LinkedIn de ${member.name}`}
+                className="mt-5 inline-flex items-center gap-2 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+              >
+                <LinkedInIcon className="size-4" />
+                LinkedIn
+              </a>
+            </div>
           ))}
         </div>
       </div>

@@ -1,22 +1,13 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
 
-// Réalisations, cartes qui sortent du site, donc des <a> et non des <article>.
-//
-// Ajouter un projet = une entrée ci-dessous + une capture dans public/projets/.
-// Les captures sont locales et non distantes : next.config.ts n'autorise que
-// i.pravatar.cc en remotePatterns, et un service de capture tiers ajouterait une
-// dépendance externe et du décalage de mise en page. Format attendu : 1600×1000
-// (16:10, le ratio des autres cartes du site).
-
+// Réalisations : des cartes qui sortent du site, donc des <a> et non des
+// <article>. Ajouter un projet = une entrée ci-dessous + une capture dans
+// public/projets/ au format 1600×1000.
 type Project = {
   name: string;
   url: string;
-  /** Ce qu'est le produit, en une phrase. */
   description: string;
-  /** Nature du mandat, sert de puce sous le titre. */
   kind: string;
   image: string;
   imageAlt: string;
@@ -45,54 +36,44 @@ const projects: Project[] = [
 
 export function Projects() {
   return (
-    <section id="projets" className="bg-muted/30 py-24">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="projets" className="border-b border-border">
+      <div className="mx-auto max-w-5xl px-6 py-20">
         <SectionHeading
           title="Quelques projets"
           subtitle="Des produits en ligne, utilisés tous les jours par de vraies entreprises d'ici."
         />
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, i) => (
-            <Reveal key={project.url} delay={i * 90} className="h-full">
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-[transform,box-shadow,border-color] duration-300 ease-out hover:border-foreground/20 hover:shadow-lg focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:hover:-translate-y-1.5"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-secondary to-muted">
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover object-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
-                  />
-                </div>
+        <div className="mt-12 grid gap-8 sm:grid-cols-2">
+          {projects.map((project) => (
+            <a
+              key={project.url}
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block focus-visible:outline-none"
+            >
+              <div className="overflow-hidden rounded-lg border border-border bg-card transition-colors duration-200 group-hover:border-foreground/25 group-focus-visible:ring-3 group-focus-visible:ring-ring/50">
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  width={1600}
+                  height={1000}
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  className="aspect-[16/10] w-full object-cover object-top"
+                />
+              </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-lg font-medium">{project.name}</h3>
-                      <p className="mt-1 text-xs uppercase tracking-[0.14em] text-brand">
-                        {project.kind}
-                      </p>
-                    </div>
-                    <ArrowUpRight
-                      aria-hidden
-                      className="size-5 shrink-0 text-muted-foreground opacity-0 transition-all duration-300 group-hover:opacity-100 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-                    />
-                  </div>
-                  <p className="mt-3 text-sm text-muted-foreground">
-                    {project.description}
-                  </p>
-                  <p className="mt-4 text-sm text-foreground/70">
-                    {project.url.replace("https://", "")}
-                  </p>
-                </div>
-              </a>
-            </Reveal>
+              <p className="mt-4 text-xs uppercase tracking-[0.14em] text-brand">
+                {project.kind}
+              </p>
+              <h3 className="mt-1 text-base font-semibold">{project.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {project.description}
+              </p>
+              <p className="mt-2 text-sm text-foreground/70 underline-offset-4 group-hover:underline">
+                {project.url.replace("https://", "")}
+              </p>
+            </a>
           ))}
         </div>
       </div>

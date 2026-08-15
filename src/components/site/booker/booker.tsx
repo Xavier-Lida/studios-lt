@@ -294,7 +294,7 @@ function Confirmation({
       <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-brand/10">
         <Check className="size-6 text-brand" />
       </div>
-      <h2 className="mt-5 font-hero text-2xl font-medium">C&apos;est confirmé.</h2>
+      <h2 className="mt-5 text-2xl font-semibold">C&apos;est confirmé.</h2>
       <p className="mt-3 text-base">{formatFull(start, timeZone)}</p>
       <p className="mt-2 text-sm text-muted-foreground">
         Une invitation vient de partir par courriel. Pour annuler ou déplacer,

@@ -1,11 +1,6 @@
-import { Reveal } from "@/components/site/reveal";
-
-// En-tête commun à toutes les sections : un titre court dans la police et le
-// vert du hero, puis une phrase simple.
-//
-// Remplace l'ancien empilement surtitre minuscule + gros titre serif + long
-// paragraphe : le surtitre disait déjà ce qu'était la section, le titre serif
-// répétait la promesse du hero.
+// En-tête commun à toutes les sections : un titre court et une phrase.
+// Plus d'enveloppe d'animation ni de police dédiée — la hiérarchie tient à la
+// taille et à la graisse.
 export function SectionHeading({
   title,
   subtitle,
@@ -16,13 +11,13 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <Reveal className={className ?? "max-w-2xl"}>
-      <h2 className="font-hero text-3xl font-medium tracking-tight text-heading sm:text-4xl">
+    <div className={className ?? "max-w-2xl"}>
+      <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 text-lg text-muted-foreground">{subtitle}</p>
+        <p className="mt-3 text-base text-muted-foreground">{subtitle}</p>
       )}
-    </Reveal>
+    </div>
   );
 }
