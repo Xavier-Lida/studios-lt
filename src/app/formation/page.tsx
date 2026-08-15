@@ -92,7 +92,7 @@ export default function FormationPage() {
           </div>
         </section>
 
-        <section id="themes" className="border-b border-border">
+        <section id="themes" className="scroll-mt-20 border-b border-border">
           <div className="mx-auto max-w-5xl px-6 py-20">
             <SectionHeading
               title="Les thèmes abordés"

@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { Logo } from "@/components/site/logo";
+import { services } from "@/lib/services";
 
 // Hrefs préfixés de « / » pour que la navigation fonctionne aussi depuis les autres pages (ex. /formation).
 const columns = [
   {
     title: "Services",
-    links: [
-      { label: "Sites web", href: "/#services" },
-      { label: "SaaS sur mesure", href: "/#services" },
-      { label: "Automatisation des processus", href: "/#services" },
-      { label: "Application mobile", href: "/#services" },
-    ],
+    // Chaque libellé mène à son propre bloc. Ils pointaient tous vers
+    // /#services : quatre intitulés différents pour une seule destination.
+    links: services.map((service) => ({
+      label: service.title,
+      href: `/#${service.slug}`,
+    })),
   },
   {
     title: "Studio",

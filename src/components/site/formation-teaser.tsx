@@ -12,8 +12,8 @@ const themes = [
 
 export function FormationTeaser() {
   return (
-    <section id="formation" className="border-b border-border">
-      <div className="mx-auto max-w-5xl px-6 py-20">
+    <section id="formation" className="scroll-mt-20 border-b border-border">
+      <div className="reveal-on-scroll mx-auto max-w-5xl px-6 py-20">
         <SectionHeading
           title="Formation"
           subtitle="On partage ce qu'on apprend sur le terrain, sans jargon."

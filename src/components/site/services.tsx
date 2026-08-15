@@ -1,63 +1,56 @@
-import { Globe, Layers, Workflow, Smartphone, type LucideIcon } from "lucide-react";
+import Image from "next/image";
 import { SectionHeading } from "@/components/site/section-heading";
+import { services } from "@/lib/services";
 
-// Quatre services, texte seul. Les visuels marbre et bronze de l'ancienne
-// version disaient moins que la phrase qui les accompagnait.
-type Service = {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-};
-
-const services: Service[] = [
-  {
-    icon: Globe,
-    title: "Sites web",
-    description:
-      "Des sites web rapides, élégants et pensés pour convertir, du site vitrine à la boutique en ligne.",
-  },
-  {
-    icon: Layers,
-    title: "SaaS sur mesure",
-    description:
-      "Des plateformes complètes : comptes, abonnements, tableaux de bord et intégrations, conçues pour évoluer avec vous.",
-  },
-  {
-    icon: Workflow,
-    title: "Automatisation des processus",
-    description:
-      "On élimine les tâches manuelles et répétitives en automatisant vos flux de travail et en connectant vos outils entre eux.",
-  },
-  {
-    icon: Smartphone,
-    title: "Application mobile",
-    description:
-      "Des applications iOS et Android, natives ou multiplateformes, fluides et pensées pour l'engagement de vos utilisateurs.",
-  },
-];
-
+// Quatre cartes colorées, texte compris. La carte est l'image — le ton est
+// cuit dedans — et le titre comme la description vivent dans une plaque de
+// verre dépoli posée dessus, ce qui les rend lisibles même là où l'objet
+// descend dans la zone de texte.
+//
+// Ce sont les mêmes visuels que le deck du hero, montrés ici en grand : le
+// deck sert de sommaire, cette section de fiche détaillée.
 export function Services() {
   return (
-    <section id="services" className="border-b border-border">
-      <div className="mx-auto max-w-5xl px-6 py-20">
+    <section id="services" className="scroll-mt-20 border-b border-border">
+      <div className="reveal-on-scroll mx-auto max-w-5xl px-6 py-20">
         <SectionHeading
           title="Nos services"
           subtitle="On conçoit des solutions numériques sur mesure."
         />
 
-        <div className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
-          {services.map((service) => {
-            const Icon = service.icon;
-            return (
-              <div key={service.title}>
-                <Icon aria-hidden className="size-5 text-brand" />
-                <h3 className="mt-4 text-base font-semibold">{service.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+          {services.map((service) => (
+            /* Chaque service est sa propre cible : les cartes du deck et les
+               liens du footer y pointent individuellement. */
+            <div
+              key={service.slug}
+              id={service.slug}
+              className={`relative aspect-[4/3] scroll-mt-24 overflow-hidden rounded-3xl border border-foreground/10 ${service.cardBg}`}
+            >
+              <Image
+                src={service.cardImage}
+                alt=""
+                fill
+                sizes="(max-width: 640px) 100vw, 480px"
+                className="object-cover"
+              />
+
+              {/* Texte posé directement sur la carte, borné à la moitié gauche
+                  que les visuels laissent vide — d'où l'absence de voile. */}
+              <div className="absolute inset-x-6 bottom-6 max-w-[50%]">
+                <h3
+                  className={`text-base font-semibold sm:text-lg ${service.cardText}`}
+                >
+                  {service.title}
+                </h3>
+                <p
+                  className={`mt-2 text-sm leading-relaxed ${service.cardMuted}`}
+                >
                   {service.description}
                 </p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     </section>

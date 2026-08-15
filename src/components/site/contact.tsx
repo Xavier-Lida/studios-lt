@@ -1,4 +1,4 @@
-import { BOOKING_LINK_PROPS, BOOKING_URL } from "@/lib/booking";
+import { BookingCta } from "@/components/site/booking-cta";
 
 const contacts = [
   { label: "guillaume@studioslt.com", href: "mailto:guillaume@studioslt.com" },
@@ -8,8 +8,8 @@ const contacts = [
 
 export function Contact() {
   return (
-    <section id="contact">
-      <div className="mx-auto max-w-5xl px-6 py-20">
+    <section id="contact" className="scroll-mt-20">
+      <div className="reveal-on-scroll mx-auto max-w-5xl px-6 py-20">
         <div className="grid items-start gap-12 sm:grid-cols-2 sm:gap-16">
           <div>
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -18,13 +18,7 @@ export function Contact() {
             <p className="mt-3 text-base text-muted-foreground">
               30 minutes pour parler de votre idée, sans engagement.
             </p>
-            <a
-              href={BOOKING_URL}
-              {...BOOKING_LINK_PROPS}
-              className="mt-8 inline-flex h-11 items-center rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-            >
-              Planifier un appel
-            </a>
+            <BookingCta className="mt-8" />
             <p className="mt-3 text-sm text-muted-foreground">
               Gratuit et sans engagement.
             </p>

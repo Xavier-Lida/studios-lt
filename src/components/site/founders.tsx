@@ -36,8 +36,8 @@ const members = [
 
 export function Founders() {
   return (
-    <section id="equipe" className="border-b border-border">
-      <div className="mx-auto max-w-5xl px-6 py-20">
+    <section id="equipe" className="scroll-mt-20 border-b border-border">
+      <div className="reveal-on-scroll mx-auto max-w-5xl px-6 py-20">
         <SectionHeading
           title="Notre équipe"
           subtitle="Deux fondateurs à Trois-Rivières, engagés aux côtés de leurs clients."

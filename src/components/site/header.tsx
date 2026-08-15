@@ -8,11 +8,14 @@ import { BOOKING_LINK_PROPS, BOOKING_URL } from "@/lib/booking";
 
 // Hrefs préfixés de « / » pour que la navigation fonctionne aussi depuis les
 // autres pages (ex. /formation).
+// L'ordre suit celui de la page. Attention : « Formation » mène à la page
+// /formation, pas à la section teaser du même nom — les deux ne pointent pas
+// au même endroit, et c'est voulu.
 const navLinks = [
-  { href: "/#services", label: "Services" },
+  { href: "/formation", label: "Formation" },
   { href: "/#projets", label: "Projets" },
   { href: "/#equipe", label: "Équipe" },
-  { href: "/formation", label: "Formation" },
+  { href: "/#services", label: "Services" },
 ];
 
 // Barre simple sur filet bas. La capsule flottante et son état « scrolled »
