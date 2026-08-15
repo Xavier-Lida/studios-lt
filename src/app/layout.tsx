@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
-import { Inter, Fraunces, Allura, Geist_Mono } from "next/font/google";
+import {
+  Inter,
+  Fraunces,
+  Allura,
+  Geist_Mono,
+  Instrument_Sans,
+} from "next/font/google";
 import "./globals.css";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
 
-// Corps de texte — sans-serif neutre et lisible.
+// Corps de texte, sans-serif neutre et lisible.
 const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
 });
 
-// Titres — serif élégante et sobre.
+// Titres, serif élégante et sobre.
 const fraunces = Fraunces({
   variable: "--font-display",
   subsets: ["latin"],
@@ -26,9 +33,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Titre du hero, grotesque proche de l'Helvetica Now de la référence bridge.
+const instrumentSans = Instrument_Sans({
+  variable: "--font-hero",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Studios LT — Sites web, SaaS et applications sur mesure",
+    default: "Studios LT · Sites web, SaaS et applications sur mesure",
     template: "%s · Studios LT",
   },
   description:
@@ -42,11 +55,12 @@ export const metadata: Metadata = {
     "automatisation des processus",
   ],
   openGraph: {
-    title: "Studios LT — Sites web, SaaS et applications sur mesure",
+    title: "Studios LT · Sites web, SaaS et applications sur mesure",
     description:
       "Studio de conception québécois. Des produits numériques sur mesure : sites web, SaaS et applications.",
     locale: "fr_CA",
     type: "website",
+    images: [{ url: "/og.jpg", width: 1200, height: 630 }],
   },
 };
 
@@ -58,9 +72,14 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${inter.variable} ${geistMono.variable} ${fraunces.variable} ${allura.variable} h-full scroll-smooth antialiased`}
+      className={`${inter.variable} ${geistMono.variable} ${fraunces.variable} ${allura.variable} ${instrumentSans.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      {/* Pas de hauteur contrainte sur <html> : Lenis en déduirait une limite de
+          défilement nulle. min-h-dvh + flex suffisent à tenir le footer en bas. */}
+      <body className="flex min-h-dvh flex-col">
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }

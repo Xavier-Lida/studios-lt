@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* Obligatoire avec Lenis : sans cette feuille, `html.lenis { height: auto }` ne
+   s'applique pas, la hauteur de contenu mesurée reste celle du viewport et le
+   scroll est clampé au premier écran. */
+@import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -12,7 +16,11 @@
   --font-display: var(--font-display);
   --font-signature: var(--font-signature);
   --font-heading: var(--font-sans);
+  --font-hero: var(--font-hero);
   --animate-marquee: marquee 45s linear infinite;
+  --animate-mist-drift: mist-drift 90s ease-in-out infinite alternate;
+  --animate-hero-scene: hero-scene 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-hero-rise: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -44,6 +52,8 @@
   --color-card: var(--card);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-heading: var(--heading);
+  --color-ink: var(--ink);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -54,35 +64,45 @@
 }
 
 :root {
-  /* Neutres chauds — base du site */
-  --background: #fafaf7;
+  /* Crèmes chauds — la page prolonge le ciel du hero (#f4ede0), d'un cran plus
+     clair pour que les longues sections de texte respirent. */
+  --background: #f8f3e9;
   --foreground: #1c1b19;
-  --card: #ffffff;
+  /* Blanc cassé chaud : le blanc pur ferait des îlots éclatants sur le crème. */
+  --card: #fffdf9;
   --card-foreground: #1c1b19;
-  --popover: #ffffff;
+  --popover: #fffdf9;
   --popover-foreground: #1c1b19;
   /* Boutons pleins / éléments primaires — encre, pas de couleur vive */
   --primary: #1c1b19;
-  --primary-foreground: #fafaf7;
-  --secondary: #f2f1ec;
+  --primary-foreground: #f8f3e9;
+  --secondary: #f0e9db;
   --secondary-foreground: #1c1b19;
-  --muted: #f2f1ec;
-  --muted-foreground: #6f6b63;
-  --accent: #f2f1ec;
+  /* Porte le rythme des sections depuis la suppression des filets : à 30 % sur
+     le fond il donne ≈ #f5efe3, une bande chaude discrète mais lisible. */
+  --muted: #efe7d6;
+  --muted-foreground: #6b675d;
+  --accent: #f0e9db;
   --accent-foreground: #1c1b19;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e4e2da;
-  --input: #e4e2da;
+  --border: #e7dfcd;
+  --input: #e7dfcd;
   --ring: #a6522f;
   --chart-1: #a6522f;
-  --chart-2: #6f6b63;
+  --chart-2: #6b675d;
   --chart-3: #1c1b19;
   --chart-4: #c8896a;
-  --chart-5: #e4e2da;
+  --chart-5: #e7dfcd;
   --radius: 0.5rem;
+  /* Titres — le vert du hero, étendu à toute la page. Le corps de texte reste
+     encre : du vert sur des paragraphes entiers alourdirait la lecture. */
+  --heading: #3f5138;
+  /* Surfaces sombres pleines (section « Révolution »). Volontairement distinct
+     de --foreground : le texte peut virer au vert sans que ces aplats suivent. */
+  --ink: #1c1b19;
   /* Accent unique — terracotta, utilisé avec parcimonie */
   --brand: #a6522f;
-  --brand-foreground: #fafaf7;
+  --brand-foreground: #f8f3e9;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -135,11 +155,33 @@
   }
   body {
     @apply bg-background text-foreground;
+    overscroll-behavior-y: none;
   }
   html {
-    @apply font-sans;
+    @apply bg-background font-sans;
+    /* Pas de rebond élastique au-dessus/en-dessous de la page. */
+    overscroll-behavior-y: none;
+    /* Barre de défilement masquée : le scroll est piloté par Lenis. */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
-  /* Titres en serif (Fraunces), poids modéré pour un rendu épuré et aéré */
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Lenis neutralise les iframes (pointer-events: none) pour ne pas perdre le
+   scroll ; on ré-autorise explicitement celles qui doivent rester cliquables. */
+.lenis.lenis-smooth iframe[data-lenis-allow] {
+  pointer-events: auto;
+}
+
+@layer base {
+  /* Titres en serif (Fraunces), poids modéré pour un rendu épuré et aéré.
+     La couleur verte s'applique ici parce qu'aucun titre ne fixait la sienne :
+     ils héritaient tous de body. Les titres posés sur fond sombre doivent donc
+     porter une classe explicite (voir revolution.tsx). */
   h1,
   h2,
   h3,
@@ -147,6 +189,7 @@
     font-family: var(--font-display);
     font-weight: 500;
     letter-spacing: -0.01em;
+    color: var(--heading);
   }
 }
 
@@ -157,5 +200,35 @@
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+/* Dérive lente de la brume du hero (calque sur-dimensionné à 110 %). */
+@keyframes mist-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-4%);
+  }
+}
+
+/* Entrée cinématique du hero : dézoom doux de la scène, montée en cascade du texte. */
+@keyframes hero-scene {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

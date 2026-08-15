@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import { BOOKING_LINK_PROPS, BOOKING_URL } from "@/lib/booking";
 
 const eras = [
   { year: "1769", label: "Vapeur" },
@@ -11,7 +12,7 @@ export function Revolution() {
   return (
     <section
       id="revolution"
-      className="border-t border-border bg-[#1c1b19] py-24 text-white"
+      className="bg-ink py-24 text-white"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
         {/* À gauche : l'œuvre, avec la description intégrée dans la photo */}
@@ -53,13 +54,13 @@ export function Revolution() {
                 d&apos;Haussmann réinventent le quotidien. Les impressionnistes,
                 eux, rompent avec la tradition académique : ils gardent le métier
                 des maîtres, mais peignent la vie moderne. L&apos;ancien et le
-                nouveau se rencontrent — c&apos;est exactement ça, une révolution.
+                nouveau se rencontrent : c&apos;est exactement ça, une révolution.
               </p>
             </div>
           </div>
 
           <figcaption className="mt-4 text-[10px] font-medium uppercase tracking-[0.2em] text-white/50 sm:text-xs">
-            Gustave Caillebotte — Jeune homme à sa fenêtre · 1875
+            Gustave Caillebotte · Jeune homme à sa fenêtre · 1875
           </figcaption>
         </figure>
 
@@ -68,20 +69,23 @@ export function Revolution() {
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand">
             La révolution de l&apos;IA
           </p>
-          <h3 className="mt-4 font-display text-3xl font-normal sm:text-4xl">
+          {/* text-white explicite : les titres sont verts par défaut depuis
+              globals.css, illisible sur cet aplat sombre. */}
+          <h3 className="mt-4 font-display text-3xl font-normal text-white sm:text-4xl">
             Aujourd&apos;hui, la révolution, c&apos;est l&apos;
             <span className="text-brand">IA</span>.
           </h3>
           <p className="mt-5 text-lg leading-relaxed text-white/80">
             Comme la vapeur hier, l&apos;intelligence artificielle redéfinit la
             façon de travailler. Chez Studios LT, on relie ce que les entreprises
-            ont de meilleur — leur savoir-faire, leurs processus, leurs données —
+            ont de meilleur (leur savoir-faire, leurs processus, leurs données)
             aux outils les plus modernes. On automatise, on intègre l&apos;IA, et
             on transforme une contrainte d&apos;aujourd&apos;hui en avantage de
             demain.
           </p>
           <a
-            href="#contact"
+            href={BOOKING_URL}
+            {...BOOKING_LINK_PROPS}
             className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-white underline-offset-4 transition-colors hover:text-brand"
           >
             Faites partie de la révolution

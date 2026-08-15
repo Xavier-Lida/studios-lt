@@ -8,53 +8,40 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/reveal";
-
-const BOOKING_URL = "https://calendar.app.google/fharnqxfUpxZz93d9";
+import { BOOKING_LINK_PROPS, BOOKING_URL } from "@/lib/booking";
 
 const reassurances = [
-  { icon: Clock, title: "15 minutes", text: "Un appel court pour faire connaissance et cadrer votre besoin." },
+  { icon: Clock, title: "30 minutes", text: "Un appel court pour faire connaissance et cadrer votre besoin." },
   { icon: ShieldCheck, title: "Sans engagement", text: "On écoute votre idée, gratuitement. Si ça matche, on va plus loin." },
   { icon: MessageSquare, title: "On parle votre langue", text: "Des explications claires, sans jargon technique." },
 ];
 
 export function Contact() {
   return (
-    <section id="contact" className="border-t border-border bg-muted/30 py-24">
+    <section id="contact" className="py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Action principale : planifier un appel */}
           <Reveal>
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand">
-              Contact
-            </p>
-            <h2 className="mt-4 text-3xl font-normal sm:text-4xl">
+            <h2 className="font-hero text-3xl font-medium tracking-tight text-heading sm:text-4xl">
               Planifions un appel
             </h2>
-            <p className="mt-4 text-muted-foreground">
-              Le plus simple pour démarrer : on prend 15 minutes pour parler de
-              votre idée, sans engagement. Vous nous racontez votre projet — si
-              on est faits pour travailler ensemble, on planifie la suite.
+            <p className="mt-4 text-lg text-muted-foreground">
+              30 minutes pour parler de votre idée, sans engagement.
             </p>
 
             <div className="mt-8">
+              {/* Même gabarit que le CTA du hero : c'est la même action. */}
               <Button
-                render={
-                  <a
-                    href={BOOKING_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
-                }
+                render={<a href={BOOKING_URL} {...BOOKING_LINK_PROPS} />}
                 nativeButton={false}
-                size="lg"
-                className="bg-brand text-brand-foreground hover:bg-brand/90"
+                className="h-14 gap-3 rounded-2xl bg-foreground px-9 text-lg font-medium text-white shadow-lg shadow-black/10 hover:bg-foreground/90"
               >
-                <CalendarClock className="size-4" />
-                Planifier un appel de 15 min
+                <CalendarClock className="size-[1.35rem]" />
+                Planifier un appel
               </Button>
-              <p className="mt-3 text-xs text-muted-foreground">
-                Gratuit et sans engagement — on jase de votre idée, c&apos;est
-                tout.
+              <p className="mt-4 text-sm text-muted-foreground">
+                Gratuit et sans engagement.
               </p>
             </div>
           </Reveal>

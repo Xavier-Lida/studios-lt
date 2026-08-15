@@ -54,7 +54,7 @@ const reviews = [
 
 export function Reviews() {
   return (
-    <section id="avis" className="border-t border-border bg-muted/30 py-28">
+    <section id="avis" className="bg-muted/30 py-28">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-4">
@@ -70,7 +70,7 @@ export function Reviews() {
             </div>
           </div>
           <p className="max-w-md text-muted-foreground">
-            La satisfaction de nos clients est notre meilleure carte de visite —
+            La satisfaction de nos clients est notre meilleure carte de visite,
             et elle se mesure.
           </p>
         </Reveal>

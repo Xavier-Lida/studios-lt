@@ -1,10 +1,11 @@
 import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
+import { CloudTransition } from "@/components/site/cloud-transition";
 import { Revolution } from "@/components/site/revolution";
 import { Services } from "@/components/site/services";
+import { Projects } from "@/components/site/projects";
+import { FormationTeaser } from "@/components/site/formation-teaser";
 import { ClientStories } from "@/components/site/client-stories";
-import { Approach } from "@/components/site/approach";
-import { Signatures } from "@/components/site/signatures";
 import { Founders } from "@/components/site/founders";
 // import { Reviews } from "@/components/site/reviews"; // section Avis Google retirée pour débuter
 import { Contact } from "@/components/site/contact";
@@ -19,12 +20,13 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
+        <CloudTransition />
         <Services />
+        <Projects />
         {showClients && <ClientStories />}
         <Founders />
-        <Approach />
-        {/* <Reviews /> — section Avis Google retirée pour débuter */}
-        <Signatures />
+        <FormationTeaser />
+        {/* <Reviews />, section Avis Google retirée pour débuter */}
         <Contact />
         <Revolution />
       </main>

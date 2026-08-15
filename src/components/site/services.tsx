@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Globe, Layers, Workflow, Smartphone, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
+import { SectionHeading } from "@/components/site/section-heading";
 
 type Service = {
   icon: LucideIcon;
@@ -8,7 +9,7 @@ type Service = {
   description: string;
   tone: string; // dégradé du placeholder visuel
   featured?: boolean; // carte mise en avant (accent terracotta)
-  image?: string; // capture/visuel réel (optionnel) — sinon placeholder
+  image?: string; // capture/visuel réel (optionnel), sinon placeholder
   imageAlt?: string;
 };
 
@@ -17,8 +18,8 @@ const services: Service[] = [
     icon: Globe,
     title: "Sites web",
     description:
-      "Des sites web rapides, élégants et pensés pour convertir — du site vitrine à la boutique en ligne.",
-    tone: "from-secondary to-[#ece8df]",
+      "Des sites web rapides, élégants et pensés pour convertir, du site vitrine à la boutique en ligne.",
+    tone: "from-secondary to-muted",
     image: "/services/section-site-web.png",
     imageAlt: "Illustration d'une interface de site web",
   },
@@ -37,7 +38,7 @@ const services: Service[] = [
     title: "Automatisation des processus",
     description:
       "On élimine les tâches manuelles et répétitives en automatisant vos flux de travail et en connectant vos outils entre eux.",
-    tone: "from-[#eeeae2] to-secondary",
+    tone: "from-muted to-secondary",
     image: "/services/section-automatisation.png",
     imageAlt: "Illustration d'un flux de travail automatisé",
   },
@@ -46,7 +47,7 @@ const services: Service[] = [
     title: "Application mobile",
     description:
       "Des applications iOS et Android, natives ou multiplateformes, fluides et pensées pour l'engagement de vos utilisateurs.",
-    tone: "from-secondary to-[#efe9e0]",
+    tone: "from-secondary to-accent",
     image: "/services/section-app-mobile.png",
     imageAlt: "Illustration d'une application mobile sur téléphone",
   },
@@ -54,21 +55,12 @@ const services: Service[] = [
 
 export function Services() {
   return (
-    <section id="services" className="border-t border-border py-24">
+    <section id="services" className="py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <Reveal className="max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand">
-            Nos services
-          </p>
-          <h2 className="mt-4 text-3xl font-normal sm:text-4xl">
-            Des produits qui règlent de vrais problèmes
-          </h2>
-          <p className="mt-4 text-muted-foreground">
-            On conçoit des solutions numériques sur mesure, du site web à la
-            plateforme SaaS, en passant par l&apos;automatisation de vos
-            processus.
-          </p>
-        </Reveal>
+        <SectionHeading
+          title="Nos services"
+          subtitle="On conçoit des solutions numériques sur mesure."
+        />
 
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service, i) => {

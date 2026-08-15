@@ -1,13 +1,20 @@
 import Image from "next/image";
+import { Quote } from "lucide-react";
 import { Reveal } from "@/components/site/reveal";
+import { SectionHeading } from "@/components/site/section-heading";
 import { TiltCard } from "@/components/site/tilt-card";
 
+// Section unique pour l'équipe : le parcours et la parole de chaque fondateur
+// tiennent dans la même carte. Deux sections séparées répétaient les mêmes
+// photos et les mêmes noms à quelques écrans d'intervalle.
 const members = [
   {
     name: "Guillaume Therrien",
     title: "Co-fondateur",
     focus: "Ventes, stratégie & scale",
     bio: "Sciences de la nature au Cégep de Trois-Rivières et programme entrepreneurial CEED en Beauce. Bientôt un BAA à HEC Montréal, puis une maîtrise en finance. Il mène les ventes, la stratégie et la croissance du studio.",
+    quote:
+      "Je ne vends pas des sites web ou des applications. Je m'assois avec un entrepreneur, je comprends ce qui le freine, et on bâtit l'outil qui va le faire grandir. Votre réussite est la seule mesure de notre travail.",
     photo: "/equipe/guillaume.jpg",
   },
   {
@@ -15,30 +22,22 @@ const members = [
     title: "Co-fondateur",
     focus: "Design & ingénierie",
     bio: "Sciences de la nature, puis génie logiciel à l'Université Laval. Il prend en charge le design et l'ingénierie de chaque projet, du concept au produit fini.",
+    quote:
+      "Un produit, ce n'est pas juste du code et des pixels : c'est un outil qu'on doit avoir envie d'utiliser chaque jour. Je conçois des solutions simples, solides et pensées pour durer, où la technologie se fait oublier.",
     photo: "/equipe/xavier.jpg",
   },
 ];
 
 export function Founders() {
   return (
-    <section id="equipe" className="border-t border-border py-24">
+    <section id="equipe" className="py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <Reveal className="max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand">
-            Notre équipe
-          </p>
-          <h2 className="mt-4 text-3xl font-normal sm:text-4xl">
-            Des partenaires, pas juste des prestataires
-          </h2>
-          <p className="mt-4 text-muted-foreground">
-            On est une jeune équipe basée à Trois-Rivières, animée par une
-            mission simple : simplifier la vie des entrepreneurs. On ne se
-            contente pas de vendre des services — on s&apos;investit aux côtés de
-            nos clients, proches d&apos;eux, pour les aider à croître et à scaler.
-          </p>
-        </Reveal>
+        <SectionHeading
+          title="Notre équipe"
+          subtitle="Deux fondateurs à Trois-Rivières, engagés aux côtés de leurs clients."
+        />
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 sm:gap-8">
+        <div className="mt-12 grid max-w-4xl gap-6 sm:grid-cols-2">
           {members.map((member, i) => (
             <Reveal key={member.name} delay={i * 120}>
               <TiltCard className="h-full">
@@ -49,22 +48,30 @@ export function Founders() {
                       alt={member.name}
                       width={600}
                       height={750}
-                      className="aspect-[4/5] w-full object-cover object-[center_30%] transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
+                      className="aspect-[3/2] w-full object-cover object-[center_25%] transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
                     />
                   </div>
 
-                  <div className="flex flex-1 flex-col p-6 sm:p-8">
+                  <div className="flex flex-1 flex-col p-6">
                     <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand">
                       {member.title} · {member.focus}
                     </p>
-                    <h3 className="mt-3 text-2xl font-normal">{member.name}</h3>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    <h3 className="mt-2 text-xl font-normal">{member.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       {member.bio}
                     </p>
 
+                    {/* Sa parole, reprise de l'ancienne section « Mot des fondateurs ». */}
+                    <blockquote className="mt-5 flex-1">
+                      <Quote aria-hidden className="size-4 text-brand/40" />
+                      <p className="mt-2 text-sm leading-relaxed text-foreground/90">
+                        {member.quote}
+                      </p>
+                    </blockquote>
+
                     {/* Signature manuscrite */}
-                    <div className="mt-6 border-t border-border pt-4">
-                      <span className="font-signature text-4xl leading-none text-foreground/70 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:text-brand">
+                    <div className="mt-5 border-t border-border pt-4">
+                      <span className="font-signature text-3xl leading-none text-foreground/70 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:text-brand">
                         {member.name}
                       </span>
                     </div>

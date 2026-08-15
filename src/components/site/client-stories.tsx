@@ -10,7 +10,7 @@ type Story = {
   href: string;
 };
 
-// Photos placeholder (pravatar) — à remplacer par les vraies photos clients.
+// Photos placeholder (pravatar), à remplacer par les vraies photos clients.
 // href : à pointer vers l'étude de cas réelle quand elle existera.
 const stories: Story[] = [
   {
@@ -78,7 +78,7 @@ function StoryCard({ story, hidden }: { story: Story; hidden?: boolean }) {
 
 export function ClientStories() {
   return (
-    <section id="clients" className="overflow-hidden border-t border-border py-24">
+    <section id="clients" className="overflow-hidden py-24">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-brand">
@@ -90,7 +90,7 @@ export function ClientStories() {
         </Reveal>
       </div>
 
-      {/* Carrousel marquee — défile en continu, pause au survol, liste dupliquée */}
+      {/* Carrousel marquee, défile en continu, pause au survol, liste dupliquée */}
       <div className="group mt-14 overflow-hidden motion-reduce:overflow-x-auto">
         <div className="flex w-max animate-marquee gap-4 group-hover:[animation-play-state:paused] motion-reduce:animate-none">
           {stories.map((story) => (

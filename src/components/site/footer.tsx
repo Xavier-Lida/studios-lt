@@ -1,35 +1,37 @@
 import Link from "next/link";
 import { Logo } from "@/components/site/logo";
 
+// Hrefs préfixés de « / » pour que la navigation fonctionne aussi depuis les autres pages (ex. /formation).
 const columns = [
   {
     title: "Services",
     links: [
-      { label: "Sites web", href: "#services" },
-      { label: "SaaS sur mesure", href: "#services" },
-      { label: "Automatisation des processus", href: "#services" },
-      { label: "Application mobile", href: "#services" },
+      { label: "Sites web", href: "/#services" },
+      { label: "SaaS sur mesure", href: "/#services" },
+      { label: "Automatisation des processus", href: "/#services" },
+      { label: "Application mobile", href: "/#services" },
     ],
   },
   {
     title: "Studio",
     links: [
-      // { label: "Clients", href: "#clients" }, // masqué temporairement avec la section témoignages
-      { label: "Approche", href: "#approche" },
-      { label: "Contact", href: "#contact" },
+      // { label: "Clients", href: "/#clients" }, // masqué temporairement avec la section témoignages
+      { label: "Projets", href: "/#projets" },
+      { label: "Formation", href: "/formation" },
+      { label: "Contact", href: "/#contact" },
     ],
   },
 ];
 
 export function Footer() {
   return (
-    <footer className="border-t border-border py-12">
+    <footer className="py-12">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <Link
               href="/"
-              aria-label="Studios LT — accueil"
+              aria-label="Studios LT, accueil"
               className="flex items-center gap-2.5 font-medium tracking-tight"
             >
               <Logo className="h-7 w-auto text-foreground" />
@@ -49,12 +51,12 @@ export function Footer() {
               <ul className="mt-4 space-y-3">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <Link
                       href={link.href}
                       className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
