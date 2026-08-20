@@ -8,7 +8,7 @@
 /** Durée de l'appel, en minutes. Change ici et partout ailleurs suit. */
 export const DURATION_MIN = 30;
 
-/** Battement gardé libre après chaque appel. */
+/** Battement gardé libre de chaque côté d'un appel. */
 export const BUFFER_MIN = 15;
 
 /** Délai minimum entre maintenant et le début d'un créneau réservable. */
@@ -135,10 +135,16 @@ export function computeSlots(
         const endMs = startMs + DURATION_MIN * 60_000;
         if (startMs < from.getTime() || startMs > to.getTime()) continue;
         if (startMs < earliest || startMs > horizon) continue;
-        // Le battement n'est réservé qu'après l'appel : deux rendez-vous
-        // consécutifs ne peuvent pas se toucher.
+        // Le battement encadre l'appel des deux côtés. Ne le poser qu'après
+        // suffisait à empêcher qu'un engagement démarre dans la foulée, mais
+        // laissait passer l'inverse : un appel pouvait commencer à la minute
+        // où un autre se terminait. La règle dépendait donc de l'ordre des
+        // réservations, ce qui n'a aucun sens pour qui doit enchaîner.
+        const blockedStart = startMs - BUFFER_MIN * 60_000;
         const blockedEnd = endMs + BUFFER_MIN * 60_000;
-        const overlaps = busy.some((b) => b.start < blockedEnd && b.end > startMs);
+        const overlaps = busy.some(
+          (b) => b.start < blockedEnd && b.end > blockedStart,
+        );
         if (overlaps) continue;
         slots.push(start.toISOString());
       }
