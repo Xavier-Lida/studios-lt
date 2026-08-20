@@ -1,5 +1,9 @@
 import type { NextRequest } from "next/server";
-import { createBooking, freeBusy } from "@/lib/google-calendar";
+import {
+  bookingConfigured,
+  createBooking,
+  freeBusy,
+} from "@/lib/google-calendar";
 import { DURATION_MIN, computeSlots } from "@/lib/availability";
 
 export const runtime = "nodejs";
@@ -31,6 +35,14 @@ export async function POST(request: NextRequest) {
     return Response.json(
       { error: "Trop de demandes. Réessayez dans un moment." },
       { status: 429 },
+    );
+  }
+
+  if (!bookingConfigured()) {
+    console.error("[api/book] identifiants Google absents");
+    return Response.json(
+      { error: "La prise de rendez-vous n'est pas configurée." },
+      { status: 503 },
     );
   }
 

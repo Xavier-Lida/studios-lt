@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/site/logo";
-import { BOOKING_LINK_PROPS, BOOKING_URL } from "@/lib/booking";
+import { BOOKING_URL } from "@/lib/booking";
 
 // Hrefs préfixés de « / » pour que la navigation fonctionne aussi depuis les
 // autres pages (ex. /formation).
@@ -50,10 +50,6 @@ export function Header() {
           ))}
           <Link
             href={BOOKING_URL}
-            {...BOOKING_LINK_PROPS}
-            /* /rendez-vous redirige hors du site : précharger ne ferait que
-               déclencher la redirection pour rien. */
-            prefetch={false}
             className="inline-flex h-9 items-center rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
           >
             Planifier un appel
@@ -85,8 +81,6 @@ export function Header() {
           ))}
           <Link
             href={BOOKING_URL}
-            {...BOOKING_LINK_PROPS}
-            prefetch={false}
             onClick={() => setOpen(false)}
             className="mt-3 inline-flex h-11 items-center justify-center rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
           >

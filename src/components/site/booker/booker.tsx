@@ -185,10 +185,10 @@ export function Booker() {
                 Le calendrier n&apos;a pas répondu. Réessayez dans un instant, ou
                 écrivez-nous à{" "}
                 <a
-                  href="mailto:xavier@studioslt.com"
+                  href="mailto:guillaume@studioslt.com"
                   className="text-brand underline underline-offset-4"
                 >
-                  xavier@studioslt.com
+                  guillaume@studioslt.com
                 </a>
                 .
               </p>
