@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { sendGAEvent } from "@next/third-parties/google";
 import { CalendarClock, Check, ChevronLeft, ChevronRight, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MonthGrid } from "@/components/site/booker/month-grid";
@@ -130,6 +131,14 @@ export function Booker() {
           return;
         }
         setConfirmed({ start: selectedSlot, meetLink: data.meetLink });
+        // La réservation part en fetch, sans changement de page : sans cet
+        // envoi, Analytics verrait la visite du formulaire mais jamais son
+        // aboutissement. « generate_lead » est le nom normalisé par GA4 pour
+        // une demande entrante ; reste à le marquer comme événement clé dans
+        // l'interface. Aucune donnée du visiteur n'accompagne l'envoi.
+        if (process.env.NODE_ENV === "production") {
+          sendGAEvent("event", "generate_lead", { method: "booker" });
+        }
         setStep("done");
       } catch {
         setSubmitError("La réservation a échoué. Vérifiez votre connexion.");

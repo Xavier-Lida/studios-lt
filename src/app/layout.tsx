@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
 // Une seule famille pour tout le site : la hiérarchie se fait à la taille et à
@@ -43,6 +44,11 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${inter.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">{children}</body>
+      {/* Le tag ne part qu'en production : les rechargements du serveur de
+          développement n'ont pas à compter comme des visites. */}
+      {process.env.NODE_ENV === "production" && (
+        <GoogleAnalytics gaId="G-63B8BKQW1X" />
+      )}
     </html>
   );
 }

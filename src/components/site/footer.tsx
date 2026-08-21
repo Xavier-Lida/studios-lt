@@ -65,8 +65,14 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 border-t border-border pt-6 text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Studios LT. Tous droits réservés.
+        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Studios LT. Tous droits réservés.</p>
+          <Link
+            href="/confidentialite"
+            className="transition-colors hover:text-foreground"
+          >
+            Politique de confidentialité
+          </Link>
         </div>
       </div>
     </footer>
