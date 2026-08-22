@@ -12,6 +12,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // Domaine canonique. Sans lui, toute URL relative de ces métadonnées (l'image
+  // OG plus bas) est résolue contre localhost en développement et contre l'URL
+  // de déploiement Vercel en production — jamais contre le vrai domaine.
+  // C'est bien la version « www » : l'apex studioslt.com répond 307 et redirige
+  // ici. Servir un sitemap ou une URL canonique pointant vers l'apex ne
+  // listerait donc que des redirections.
+  metadataBase: new URL("https://www.studioslt.com"),
   title: {
     default: "Studios LT · Sites web, SaaS et applications sur mesure",
     template: "%s · Studios LT",
